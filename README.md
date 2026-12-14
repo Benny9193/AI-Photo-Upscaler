@@ -142,3 +142,10 @@ GitHub Actions runs the same checks on every pull request and on pushes to `main
 - **Without PyTorch:** a job with PyTorch absent, which checks that the classic fallback still works.
 
 Tests that need real weights are skipped unless those weights are already cached (`photo-enhancer download general-x4 faces scratch-detector`). DDColor is tested with a randomly initialised model, so no download is needed.
+
+
+## Windows executable
+
+The repository builds a full AI Windows package on pushes to `main` and on demand through the **Actions** tab. Open the completed **Build full AI Windows app** run and download the `PhotoEnhancer-Full-AI-Windows-x64` artifact. Extract the package and run `PhotoEnhancer.exe`.
+
+The package includes CPU PyTorch and the AI model runtime. Verified model weights download on first use and are cached locally; they are not bundled into the executable. This keeps the app package smaller and lets you download only the models you need. The build does not bundle NVIDIA CUDA, so AI processing uses the CPU in this packaged version. The app listens only on your own computer at `127.0.0.1`.
