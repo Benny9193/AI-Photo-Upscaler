@@ -31,7 +31,7 @@ jobs:
 
       - name: Build standalone app folder
         shell: pwsh
-        run: pyinstaller --noconfirm --clean --onedir --windowed --name PhotoEnhancer --add-data "photo_enhancer/static;photo_enhancer/static" --collect-all torch --collect-all cv2 --collect-all spandrel --collect-all spandrel_extra_arches --collect-all fastapi --collect-all uvicorn --collect-all starlette --collect-all multipart photo_enhancer/desktop.py
+        run: pyinstaller --noconfirm --clean --onedir --windowed --name PhotoEnhancer --add-data "photo_enhancer/static;photo_enhancer/static" --collect-all torch --collect-all torchvision --collect-all cv2 --collect-all spandrel --collect-all spandrel_extra_arches --collect-all fastapi --collect-all uvicorn --collect-all starlette --collect-all multipart photo_enhancer/desktop.py
 
       - name: Include quick-start notes
         shell: pwsh
