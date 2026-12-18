@@ -3,35 +3,28 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "photo-enhancer"
+name = "clearwave-scanner"
 version = "0.1.0"
-description = "Local AI photo enhancer: upscale, denoise and restore photos offline"
+description = "Beginner-friendly, local Wi-Fi and Bluetooth LE scanner for Windows"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = [
-    "numpy>=1.24",
-    "pillow>=11.0",  # 11 writes XMP to JPEG
-    "opencv-python-headless>=4.8",
-]
+dependencies = ["fastapi>=0.110", "uvicorn>=0.27", "bleak>=0.22"]
 
 [project.optional-dependencies]
-ai = ["torch>=2.1", "spandrel>=0.4", "spandrel_extra_arches>=0.2"]
-web = ["fastapi>=0.110", "uvicorn>=0.27", "python-multipart>=0.0.9"]
-all = ["photo-enhancer[ai,web]"]
-dev = ["photo-enhancer[all]", "pytest>=8", "httpx>=0.27", "ruff==0.16.8"]
+dev = ["clearwave-scanner", "pytest>=8", "httpx>=0.27", "ruff==0.16.8"]
+build = ["clearwave-scanner", "pyinstaller>=6.0"]
 
 [project.scripts]
-photo-enhancer = "photo_enhancer.cli:main"
+clearwave = "wireless_scanner.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["photo_enhancer*"]
+include = ["wireless_scanner*"]
 
 [tool.setuptools.package-data]
-photo_enhancer = ["static/*"]
+wireless_scanner = ["static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["ai: needs PyTorch and downloads model weights"]
 
 [tool.ruff]
 line-length = 120
@@ -40,5 +33,3 @@ target-version = "py310"
 [tool.ruff.lint]
 # pyflakes, pycodestyle errors, import sorting, pyupgrade and bugbear.
 select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
-# FastAPI declares form fields as File()/Form() defaults.
-ignore = ["B008"]
